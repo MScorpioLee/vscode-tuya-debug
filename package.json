@@ -1,0 +1,104 @@
+{
+  "name": "tuya-debug",
+  "displayName": "涂鸦联调助手",
+  "description": "智能生活扫码、家庭与设备选择、DP 调试，以及 NAS Codex 和串口日志联调。",
+  "version": "0.2.0",
+  "publisher": "leslie",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "extensionKind": [
+    "ui"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onCommand:tuyaDebug.open",
+    "onView:tuyaDebug.devices"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "tuyaDebug.open",
+        "title": "涂鸦联调：打开调试面板",
+        "icon": "$(debug)"
+      },
+      {
+        "command": "tuyaDebug.logout",
+        "title": "涂鸦联调：退出账号"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "tuyaDebug",
+          "title": "涂鸦联调",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "tuyaDebug": [
+        {
+          "type": "webview",
+          "id": "tuyaDebug.devices",
+          "name": "家庭与设备"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "涂鸦联调",
+      "properties": {
+        "tuyaDebug.region": {
+          "type": "string",
+          "enum": [
+            "cn",
+            "us",
+            "eu",
+            "in"
+          ],
+          "default": "cn",
+          "scope": "machine",
+          "description": "App 账号所在服务区域；更改后重新加载该插件窗口。"
+        },
+        "tuyaDebug.sshHost": {
+          "type": "string",
+          "default": "nas-dev",
+          "scope": "machine",
+          "description": "远端 Codex 所在的 SSH 配置主机名。仅点击连接远端时建立连接。"
+        },
+        "tuyaDebug.remotePort": {
+          "type": "number",
+          "default": 19077,
+          "minimum": 1024,
+          "maximum": 65535,
+          "scope": "machine",
+          "description": "NAS 回环转发端口。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "test:python": "python3 -m unittest discover -s tests -p 'test_*.py'",
+    "package": "npx --yes @vscode/vsce package"
+  },
+  "dependencies": {
+    "qrcode": "1.5.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/MScorpioLee/vscode-tuya-debug.git"
+  },
+  "devDependencies": {
+    "mqtt": "5.17.0"
+  }
+}
